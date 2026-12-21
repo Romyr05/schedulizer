@@ -6,7 +6,13 @@ const TIME_LEFT = 25
 const HEADER_TOP = 30
 const INK = '#111111'
 const TIME_COLOR = '#7a0000'
-const TEXT = { subjectSize: 21, roomSize: 17, subjectWeight: 700, roomWeight: 400, letterWidth: 0.58 }
+const TEXT = {
+  subjectSize: 21,
+  roomSize: 17,
+  subjectWeight: 700,
+  roomWeight: 400,
+  letterWidth: 0.58,
+}
 const COLOR = { fill: '#ffffff', text: INK }
 const DAY_NAMES = {
   Mon: 'MONDAY',
@@ -19,19 +25,27 @@ const DAY_NAMES = {
 }
 
 export default function GridTemplate({ classes }) {
-  const { blocks, columns, columnWidth, hours, hourHeight, bottom } = layoutTimetable(classes, AREA, {
-    everyDay: true,
-    maxHourHeight: 200,
-  })
+  const { blocks, columns, columnWidth, hours, hourHeight, bottom } = layoutTimetable(
+    classes,
+    AREA,
+    {
+      everyDay: true,
+      maxHourHeight: 200,
+    },
+  )
 
   return (
     <svg viewBox="0 0 1080 1420" fontFamily="Arimo">
       <rect width="1080" height="1420" fill="#ffffff" />
 
       <g fontSize="18" fontWeight="700" textAnchor="middle" fill={INK}>
-        <text x={(TIME_LEFT + AREA.left) / 2} y="62">TIME</text>
+        <text x={(TIME_LEFT + AREA.left) / 2} y="62">
+          TIME
+        </text>
         {columns.map(({ day, center }) => (
-          <text key={day} x={center} y="62">{DAY_NAMES[day]}</text>
+          <text key={day} x={center} y="62">
+            {DAY_NAMES[day]}
+          </text>
         ))}
       </g>
 
@@ -79,9 +93,20 @@ export default function GridTemplate({ classes }) {
       ))}
 
       <g stroke={INK} strokeWidth="2" fill="none">
-        <rect x={TIME_LEFT} y={HEADER_TOP} width={AREA.right - TIME_LEFT} height={bottom - HEADER_TOP} />
+        <rect
+          x={TIME_LEFT}
+          y={HEADER_TOP}
+          width={AREA.right - TIME_LEFT}
+          height={bottom - HEADER_TOP}
+        />
         {columns.map(({ day, center }) => (
-          <line key={day} x1={center - columnWidth / 2} x2={center - columnWidth / 2} y1={HEADER_TOP} y2={bottom} />
+          <line
+            key={day}
+            x1={center - columnWidth / 2}
+            x2={center - columnWidth / 2}
+            y1={HEADER_TOP}
+            y2={bottom}
+          />
         ))}
       </g>
     </svg>

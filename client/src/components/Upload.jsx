@@ -106,7 +106,9 @@ export default function Upload({ hasClasses, onClasses, onStartBlank }) {
         {upload.isSuccess && classes.length === 0 && items.length > 0 && (
           <details>
             <summary className="cursor-pointer">Show the text found in your image</summary>
-            <p className="mt-2 text-muted-foreground">{items.map((item) => item.text).join(' · ')}</p>
+            <p className="mt-2 text-muted-foreground">
+              {items.map((item) => item.text).join(' · ')}
+            </p>
           </details>
         )}
 

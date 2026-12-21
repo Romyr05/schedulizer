@@ -83,8 +83,8 @@ export default function TemplatePicker({ classes }) {
 
           {leftOut > 0 && (
             <p data-left-out className="text-muted-foreground">
-              {leftOut === 1 ? '1 class isn’t' : `${leftOut} classes aren’t`} shown yet. Add the days
-              and a valid time.
+              {leftOut === 1 ? '1 class isn’t' : `${leftOut} classes aren’t`} shown yet. Add the
+              days and a valid time.
             </p>
           )}
 

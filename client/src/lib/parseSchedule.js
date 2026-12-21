@@ -1,6 +1,15 @@
 // Turns OCR text into classes, for schedules laid out as a list (one subject per row).
 
-const DAY_NAMES = { M: 'Mon', T: 'Tue', W: 'Wed', TH: 'Thu', F: 'Fri', S: 'Sat', SAT: 'Sat', SUN: 'Sun' }
+const DAY_NAMES = {
+  M: 'Mon',
+  T: 'Tue',
+  W: 'Wed',
+  TH: 'Thu',
+  F: 'Fri',
+  S: 'Sat',
+  SAT: 'Sat',
+  SUN: 'Sun',
+}
 
 // Longer codes come first, so "Th" isn't read as "T".
 const DAY_CODE = 'Th|Sat|Sun|M|T|W|F|S'

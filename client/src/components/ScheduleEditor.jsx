@@ -124,7 +124,10 @@ function TypeCell({ type, onChange }) {
         value={type || NO_TYPE}
         onValueChange={(value) => onChange({ type: value === NO_TYPE ? '' : value })}
       >
-        <SelectTrigger aria-label="Type" className="w-24 bg-card data-[size=default]:h-10 max-lg:w-full">
+        <SelectTrigger
+          aria-label="Type"
+          className="w-24 bg-card data-[size=default]:h-10 max-lg:w-full"
+        >
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -159,7 +162,8 @@ export default function ScheduleEditor({ classes, onChange }) {
             <AlertDescription>
               {overlaps.map(({ first, second, days }) => (
                 <p key={`${first.id}-${second.id}`}>
-                  {first.subject || 'A class'} and {second.subject || 'a class'} on {days.join(', ')}
+                  {first.subject || 'A class'} and {second.subject || 'a class'} on{' '}
+                  {days.join(', ')}
                 </p>
               ))}
             </AlertDescription>
@@ -194,12 +198,30 @@ export default function ScheduleEditor({ classes, onChange }) {
                       'bg-red-100 shadow-[inset_4px_0_0_var(--destructive)] hover:bg-red-100',
                   )}
                 >
-                  <TextCell label="Subject" name="subject" item={item} onChange={change} className="lg:min-w-36" />
-                  <TextCell label="Section" name="section" item={item} onChange={change} className="lg:w-24" />
+                  <TextCell
+                    label="Subject"
+                    name="subject"
+                    item={item}
+                    onChange={change}
+                    className="lg:min-w-36"
+                  />
+                  <TextCell
+                    label="Section"
+                    name="section"
+                    item={item}
+                    onChange={change}
+                    className="lg:w-24"
+                  />
                   <DaysCell days={item.days} onChange={change} />
                   <TimeCell item={item} onChange={change} />
                   <TypeCell type={item.type} onChange={change} />
-                  <TextCell label="Room" name="room" item={item} onChange={change} className="lg:min-w-44" />
+                  <TextCell
+                    label="Room"
+                    name="room"
+                    item={item}
+                    onChange={change}
+                    className="lg:min-w-44"
+                  />
                   <TableCell className="max-lg:col-span-2">
                     <Button
                       variant="ghost"
