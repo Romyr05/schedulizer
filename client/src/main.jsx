@@ -8,18 +8,21 @@ import {
   RouterProvider,
 } from '@tanstack/react-router'
 import './index.css'
-import UploadPage from './pages/UploadPage.jsx'
+import SchedulePage from './pages/SchedulePage.jsx'
+import { loadPageFonts } from './templates/fonts.js'
+
+loadPageFonts()
 
 const rootRoute = createRootRoute()
 
-const uploadRoute = createRoute({
+const scheduleRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  component: UploadPage,
+  component: SchedulePage,
 })
 
 // Add new pages to this list.
-const router = createRouter({ routeTree: rootRoute.addChildren([uploadRoute]) })
+const router = createRouter({ routeTree: rootRoute.addChildren([scheduleRoute]) })
 const queryClient = new QueryClient()
 
 createRoot(document.getElementById('root')).render(
