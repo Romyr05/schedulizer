@@ -8,7 +8,25 @@ importers:
 
   .:
     dependencies:
+      '@fontsource/arimo':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/barlow-semi-condensed':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/federo':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/instrument-serif':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/italiana':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/londrina-solid':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/pacifico':
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/shrikhand':
@@ -172,8 +190,26 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
+  '@fontsource/arimo@5.3.1':
+    resolution: {integrity: sha512-lmRWOGRXT8x7GdxZF0OGdxVNyRdwhXWn9ovwkW5qiFacvBSbNqOdvdyaZU7T4OtTNEBctjoowK49ZNoyqWsOMA==}
+
   '@fontsource/barlow-semi-condensed@5.3.1':
     resolution: {integrity: sha512-Yhp9eZeIW1jqcDDjxipJgK6PoVu0yk80TJbQQR45NEdJny9A9EanULALvAQoh3IKKk/67HTUDkFVl63QHZh89A==}
+
+  '@fontsource/federo@5.3.1':
+    resolution: {integrity: sha512-/UxBYdc6qt4LCNgvtJBlbDK+9VOyNzpkVRJY7+dmFtpCX5zzDK4supRQI312BVRGiV6S7kWX4lC+KE0T9sSTtA==}
+
+  '@fontsource/instrument-serif@5.3.1':
+    resolution: {integrity: sha512-Z1xRLMeqGfl774ebhwMG7LeOjheQVb/y8vonL7stYirkT/tKA506JJr2Pa0gwHBaiYMMf6CN+cw9bpPhBKdhHQ==}
+
+  '@fontsource/italiana@5.3.1':
+    resolution: {integrity: sha512-Mub6ZIrsGVpEl924exhKDbkwGmXPH2C98o6C0ZqoofpGs6BmVdOuCtu2yXlXBpRmDwukkqQjcBLtXphjTpz/Qg==}
+
+  '@fontsource/londrina-solid@5.3.1':
+    resolution: {integrity: sha512-3xfqjmF9qRgIRhcgISy+jLp95y4d8w/j/N0yNuxJaFEWwUScy7TeH6LA6guJRuc29MWtrryostJa4UiH6i5djw==}
+
+  '@fontsource/pacifico@5.3.1':
+    resolution: {integrity: sha512-t6Eh849ji8bdklgZONk3s2ycykL5cBwzFInPBtAgoEOBZDwzRxj44xw93nP8FfORqc5k3GNIJe/8N1rMNVKPuQ==}
 
   '@fontsource/shrikhand@5.3.1':
     resolution: {integrity: sha512-tla7NqpUaY+IwHzmMsNksON8L8f3UTpcr5MRYxDQxZjd0g7undU801m8SYndk+g9lDUBvkUp5yjDj9iA95BvBw==}
@@ -1148,7 +1184,19 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
+  '@fontsource/arimo@5.3.1': {}
+
   '@fontsource/barlow-semi-condensed@5.3.1': {}
+
+  '@fontsource/federo@5.3.1': {}
+
+  '@fontsource/instrument-serif@5.3.1': {}
+
+  '@fontsource/italiana@5.3.1': {}
+
+  '@fontsource/londrina-solid@5.3.1': {}
+
+  '@fontsource/pacifico@5.3.1': {}
 
   '@fontsource/shrikhand@5.3.1': {}
 
