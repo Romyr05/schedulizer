@@ -94,3 +94,10 @@ td {
   background: #fff1c2;
   color: #6b4a00;
 }
+
+.template {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 24px auto;
+}

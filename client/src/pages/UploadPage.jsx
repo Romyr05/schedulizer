@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import ClassTable from '../components/ClassTable.jsx'
+import WeeklyTemplate from '../components/WeeklyTemplate.jsx'
 import { parseSchedule } from '../lib/parseSchedule.js'
 
 async function readSchedule(file) {
@@ -73,6 +74,7 @@ export default function UploadPage() {
       )}
 
       {classes.length > 0 && <ClassTable classes={classes} />}
+      <WeeklyTemplate classes={classes} />
       {classes.length === 0 && items.length > 0 && (
         <ul className="results">
           {items.map((item, i) => (
