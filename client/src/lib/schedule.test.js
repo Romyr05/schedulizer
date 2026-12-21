@@ -33,8 +33,14 @@ test('places blocks by day and time', () => {
     AREA,
     { maxHourHeight: 100 },
   )
-  assert.deepEqual(columns.map((c) => c.day), ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'])
-  assert.deepEqual(hours.map((h) => h.hour), [8, 9])
+  assert.deepEqual(
+    columns.map((c) => c.day),
+    ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+  )
+  assert.deepEqual(
+    hours.map((h) => h.hour),
+    [8, 9],
+  )
   const { x, y, width, height } = blocks[0]
   assert.deepEqual({ x, y, width, height }, { x: 100, y: 0, width: 100, height: 150 })
 })
@@ -44,12 +50,21 @@ test('overlapping blocks are marked and placed side by side', () => {
     [make('A', ['Mon'], '08:00', '10:00'), make('B', ['Mon'], '09:00', '10:00')],
     AREA,
   )
-  assert.deepEqual(blocks.map((b) => [b.x, b.width, b.overlaps]), [[0, 50, true], [50, 50, true]])
+  assert.deepEqual(
+    blocks.map((b) => [b.x, b.width, b.overlaps]),
+    [
+      [0, 50, true],
+      [50, 50, true],
+    ],
+  )
 })
 
 test('weekends show only when used, and an empty schedule still has hours', () => {
   const { columns } = layoutTimetable([make('A', ['Sat'], '08:00', '09:00')], AREA)
-  assert.deepEqual(columns.map((c) => c.day), ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'])
+  assert.deepEqual(
+    columns.map((c) => c.day),
+    ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+  )
   assert.equal(layoutTimetable([], AREA).hours.length, 9)
 })
 
@@ -57,13 +72,24 @@ test('text shrinks before anything is dropped', () => {
   const options = { subjectSize: 30, roomSize: 20, letterWidth: 0.5 }
   const item = { subject: 'COMP 110', room: 'Lab' }
   const small = fitText(item, { ...options, width: 90, height: 60 })
-  assert.deepEqual(small.lines.map((l) => l.text), ['COMP 110', 'Lab'])
+  assert.deepEqual(
+    small.lines.map((l) => l.text),
+    ['COMP 110', 'Lab'],
+  )
 
   // Too short even for small text: the whole room goes, not half of it.
   const tiny = fitText({ subject: 'PE 2', room: 'Main Gym' }, { ...options, width: 35, height: 30 })
-  assert.deepEqual(tiny.lines.map((l) => l.text), ['PE 2'])
+  assert.deepEqual(
+    tiny.lines.map((l) => l.text),
+    ['PE 2'],
+  )
 })
 
 test('formats short times', () => {
-  assert.deepEqual(['08:00', '12:00', '13:30', '00:15'].map(shortTime), ['8AM', '12PM', '1:30PM', '12:15AM'])
+  assert.deepEqual(['08:00', '12:00', '13:30', '00:15'].map(shortTime), [
+    '8AM',
+    '12PM',
+    '1:30PM',
+    '12:15AM',
+  ])
 })

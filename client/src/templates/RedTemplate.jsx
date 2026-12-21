@@ -4,7 +4,13 @@ import { hourLabel, layoutTimetable, pickColors } from './layout.js'
 const AREA = { left: 226, right: 1020, top: 705, bottom: 1800 }
 const PAPER = '#f7f1de'
 const INK = '#960000'
-const TEXT = { subjectSize: 32, roomSize: 24, subjectWeight: 900, roomWeight: 400, letterWidth: 0.47 }
+const TEXT = {
+  subjectSize: 32,
+  roomSize: 24,
+  subjectWeight: 900,
+  roomWeight: 400,
+  letterWidth: 0.47,
+}
 const COLORS = ['#b50000', '#a63641', '#960000', '#be0027', '#ad2f2b', '#d10000'].map((fill) => ({
   fill,
   text: PAPER,
@@ -38,28 +44,52 @@ export default function RedTemplate({ classes, subtitle }) {
         strokeWidth="7"
         strokeLinejoin="round"
       >
-        <text x="545" y="275">Weekly</text>
-        <text x="535" y="425">Schedule</text>
+        <text x="545" y="275">
+          Weekly
+        </text>
+        <text x="535" y="425">
+          Schedule
+        </text>
       </g>
       <Bow />
 
       {subtitle && (
         <g>
-          <rect x="290" y="500" width="500" height="68" rx="34" fill="none" stroke={INK} strokeWidth="2" />
-          <text x="540" y="546" fontSize="36" textAnchor="middle" fill={INK}>{subtitle}</text>
+          <rect
+            x="290"
+            y="500"
+            width="500"
+            height="68"
+            rx="34"
+            fill="none"
+            stroke={INK}
+            strokeWidth="2"
+          />
+          <text x="540" y="546" fontSize="36" textAnchor="middle" fill={INK}>
+            {subtitle}
+          </text>
         </g>
       )}
 
       {[{ day: 'Time', center: 118 }, ...columns].map(({ day, center }) => (
         <g key={day} fontSize="28" textAnchor="middle">
           <rect x={center - 43} y="636" width="86" height="46" rx="23" fill={INK} />
-          <text x={center} y="669" fill={PAPER}>{day.toUpperCase()}</text>
+          <text x={center} y="669" fill={PAPER}>
+            {day.toUpperCase()}
+          </text>
         </g>
       ))}
 
       <line x1="212" x2="212" y1={AREA.top} y2={bottom} stroke={INK} strokeWidth="2" />
       {hours.map(({ hour, y }) => (
-        <text key={hour} x="118" y={y + hourHeight / 2 + 10} fontSize="29" textAnchor="middle" fill={INK}>
+        <text
+          key={hour}
+          x="118"
+          y={y + hourHeight / 2 + 10}
+          fontSize="29"
+          textAnchor="middle"
+          fill={INK}
+        >
           {hourLabel(hour)} - {hourLabel(hour + 1)}
         </text>
       ))}

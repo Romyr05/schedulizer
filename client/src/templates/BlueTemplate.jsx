@@ -9,7 +9,15 @@ const BOTTOM = 1820
 const TIME_X = 350
 const CLASS_X = 600
 const RIGHT = 1045
-const DAY_NAMES = { Mon: 'Mon', Tue: 'Tues', Wed: 'Wed', Thu: 'Thurs', Fri: 'Fri', Sat: 'Sat', Sun: 'Sun' }
+const DAY_NAMES = {
+  Mon: 'Mon',
+  Tue: 'Tues',
+  Wed: 'Wed',
+  Thu: 'Thurs',
+  Fri: 'Fri',
+  Sat: 'Sat',
+  Sun: 'Sun',
+}
 
 export default function BlueTemplate({ classes, subtitle }) {
   const overlaps = findOverlaps(classes)
@@ -52,7 +60,15 @@ export default function BlueTemplate({ classes, subtitle }) {
         const ovalHeight = Math.min(34, rowHeight * 0.95)
         return (
           <g key={day}>
-            <ellipse cx="210" cy={middle} rx="98" ry={ovalHeight} fill="none" stroke={INK} strokeWidth="2" />
+            <ellipse
+              cx="210"
+              cy={middle}
+              rx="98"
+              ry={ovalHeight}
+              fill="none"
+              stroke={INK}
+              strokeWidth="2"
+            />
             <text
               x="210"
               y={middle + ovalHeight * 0.45}
@@ -72,7 +88,9 @@ export default function BlueTemplate({ classes, subtitle }) {
                   <text x={TIME_X} y={y} fontSize={Math.min(fontSize, 25)}>
                     {shortTime(item.start)} - {shortTime(item.end)}
                   </text>
-                  <text x={CLASS_X} y={y} fontSize={labelSize}>{label}</text>
+                  <text x={CLASS_X} y={y} fontSize={labelSize}>
+                    {label}
+                  </text>
                 </g>
               )
             })}

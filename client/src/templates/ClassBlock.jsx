@@ -3,7 +3,15 @@ import { fitText } from './layout.js'
 const OVERLAP_COLOR = { fill: '#e01010', text: '#ffffff' }
 
 // One class in a timetable: the subject with the room under it.
-export default function ClassBlock({ block, color, text, gap = 8, radius = 24, stroke, strokeWidth = 2 }) {
+export default function ClassBlock({
+  block,
+  color,
+  text,
+  gap = 8,
+  radius = 24,
+  stroke,
+  strokeWidth = 2,
+}) {
   const { item, overlaps } = block
   const x = block.x + gap / 2
   const y = block.y + gap / 2
