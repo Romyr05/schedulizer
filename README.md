@@ -2,7 +2,7 @@
 
 Turn a screenshot of your class schedule into a phone wallpaper.
 
-**Try it: [schedulizer-delta.vercel.app](https://schedulizer-delta.vercel.app)**
+**Try it: [schedulizer-up.vercel.app](https://schedulizer-up.vercel.app)**
 
 1. **Upload** a screenshot of your schedule, or start blank.
 2. **Edit** the classes. Missing details are yellow and overlapping classes are red.
