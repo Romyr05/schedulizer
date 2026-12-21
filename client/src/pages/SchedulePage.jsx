@@ -10,12 +10,12 @@ export default function SchedulePage() {
   const hasClasses = classes.length > 0
 
   return (
-    <>
-      <header>
-        <h1>Schedulizer</h1>
-        <p>Turn your class schedule into a wallpaper.</p>
+    <div className="mx-auto max-w-7xl px-3 py-10 sm:px-6">
+      <header className="mb-8">
+        <h1 className="font-[Shrikhand] text-5xl text-primary sm:text-6xl">Schedulizer</h1>
+        <p className="mt-2 text-lg">Turn your class schedule into a wallpaper.</p>
       </header>
-      <main>
+      <main className="grid gap-6">
         <Upload
           hasClasses={hasClasses}
           onClasses={(found) => setClasses(found.map(createClass))}
@@ -24,6 +24,6 @@ export default function SchedulePage() {
         {hasClasses && <ScheduleEditor classes={classes} onChange={setClasses} />}
         {hasClasses && <TemplatePicker classes={classes} />}
       </main>
-    </>
+    </div>
   )
 }
