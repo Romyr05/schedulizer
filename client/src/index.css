@@ -71,3 +71,26 @@ body {
   border-radius: 6px;
   background: #e6eaf2;
 }
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th,
+td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #dde2eb;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.missing {
+  background: #fff1c2;
+  color: #6b4a00;
+}

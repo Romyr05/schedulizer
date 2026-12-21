@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
+import ClassTable from '../components/ClassTable.jsx'
+import { parseSchedule } from '../lib/parseSchedule.js'
 
 async function readSchedule(file) {
   if (!file.type.startsWith('image/')) {
@@ -7,7 +9,8 @@ async function readSchedule(file) {
   }
   // Loaded on first use because the OCR code is large.
   const { recognize } = await import('../lib/ocr.js')
-  return recognize(file)
+  const items = await recognize(file)
+  return { items, classes: parseSchedule(items) }
 }
 
 export default function UploadPage() {
@@ -17,7 +20,7 @@ export default function UploadPage() {
     networkMode: 'always', // OCR runs on this device, so don't pause it when offline
   })
 
-  const items = upload.data ?? []
+  const { items = [], classes = [] } = upload.data ?? {}
 
   function handleFile(file) {
     if (!file || upload.isPending) return
@@ -57,13 +60,20 @@ export default function UploadPage() {
 
       <div role="status">
         {upload.isPending && <p>Reading your schedule. The first time can take a while.</p>}
-        {upload.isSuccess && <p>Found {items.length} pieces of text.</p>}
+        {upload.isSuccess && classes.length > 0 && <p>Found {classes.length} classes.</p>}
+        {upload.isSuccess && classes.length === 0 && (
+          <p>
+            Found {items.length} pieces of text, but no class list. Only schedules with one subject
+            per row work for now.
+          </p>
+        )}
       </div>
       {upload.isError && (
         <p role="alert">Couldn't read the schedule. {upload.error.message}</p>
       )}
 
-      {items.length > 0 && (
+      {classes.length > 0 && <ClassTable classes={classes} />}
+      {classes.length === 0 && items.length > 0 && (
         <ul className="results">
           {items.map((item, i) => (
             <li key={i}>{item.text}</li>
