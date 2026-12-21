@@ -54,7 +54,8 @@ function parseLine(text) {
   const days = dayText
     .match(new RegExp(DAY_CODE, 'gi'))
     .map((code) => DAY_NAMES[code.toUpperCase()])
-  return { days, ...toDayTimes(startText, endText), type, room }
+  const typeName = type.charAt(0).toUpperCase() + type.slice(1).toLowerCase() // "LEC" -> "Lec"
+  return { days, ...toDayTimes(startText, endText), type: typeName, room }
 }
 
 // Returns [{ subject, section, days, start, end, type, room }].
